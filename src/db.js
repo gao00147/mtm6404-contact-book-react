@@ -1,14 +1,13 @@
 import { initializeApp } from 'firebase/app'
 import { getFirestore } from 'firebase/firestore'
 
-// Firebase console > Project settings > Your apps > SDK setup and configuration
 const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT_ID.appspot.com',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID'
+  apiKey: 'AIzaSyCi4Ev2o8jI54o1TbThfnJBqqAlpIKzu08',
+  authDomain: 'mtm6404-contact-book-3b5f3.firebaseapp.com',
+  projectId: 'mtm6404-contact-book-3b5f3',
+  storageBucket: 'mtm6404-contact-book-3b5f3.firebasestorage.app',
+  messagingSenderId: '608428042081',
+  appId: '1:608428042081:web:4c35c040325c5f61e4c720'
 }
 
 const app = initializeApp(firebaseConfig)
