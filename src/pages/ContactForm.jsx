@@ -20,6 +20,8 @@ function ContactForm() {
   const [form, setForm] = useState(emptyContact)
   const [loading, setLoading] = useState(isEdit)
   const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const [notFound, setNotFound] = useState(false)
 
   // when editing, load the existing contact into the form
   useEffect(() => {
@@ -32,6 +34,8 @@ function ContactForm() {
       const snapshot = await getDoc(doc(db, 'contacts', id))
       if (snapshot.exists()) {
         setForm({ ...emptyContact, ...snapshot.data() })
+      } else {
+        setNotFound(true)
       }
       setLoading(false)
     }
@@ -45,16 +49,23 @@ function ContactForm() {
 
   const handleSubmit = async e => {
     e.preventDefault()
-    setSaving(true)
 
     const contact = {
-      firstName: form.firstName.trim(),
-      lastName: form.lastName.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim(),
-      company: form.company.trim(),
-      notes: form.notes.trim()
+      firstName: String(form.firstName).trim(),
+      lastName: String(form.lastName).trim(),
+      email: String(form.email).trim(),
+      phone: String(form.phone).trim(),
+      company: String(form.company).trim(),
+      notes: String(form.notes).trim()
     }
+
+    if (!contact.firstName || !contact.lastName || !contact.email) {
+      setError('First name, last name and email are required.')
+      return
+    }
+
+    setError('')
+    setSaving(true)
 
     if (isEdit) {
       await updateDoc(doc(db, 'contacts', id), contact)
@@ -67,12 +78,23 @@ function ContactForm() {
 
   if (loading) return <p className="status">Loading contact...</p>
 
+  if (notFound) {
+    return (
+      <div className="card empty">
+        <p>This contact could not be found.</p>
+        <Link to="/" className="btn">Back to contacts</Link>
+      </div>
+    )
+  }
+
   return (
     <section>
       <Link to={isEdit ? `/contacts/${id}` : '/'} className="back">&larr; Cancel</Link>
 
       <form className="card form" onSubmit={handleSubmit}>
         <h1>{isEdit ? 'Edit Contact' : 'New Contact'}</h1>
+
+        {error && <p className="error">{error}</p>}
 
         <div className="form-row">
           <label>

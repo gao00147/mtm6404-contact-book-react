@@ -16,8 +16,8 @@ function ContactList() {
 
       // sort alphabetically by last name, then first name
       data.sort((a, b) => {
-        const byLast = a.lastName.localeCompare(b.lastName)
-        return byLast !== 0 ? byLast : a.firstName.localeCompare(b.firstName)
+        const byLast = (a.lastName || '').localeCompare(b.lastName || '')
+        return byLast !== 0 ? byLast : (a.firstName || '').localeCompare(b.firstName || '')
       })
 
       setContacts(data)
@@ -60,9 +60,9 @@ function ContactList() {
       {filtered.length > 0 && (
         <ul className="contact-list card">
           {filtered.map((contact, index) => {
-            const letter = contact.lastName[0].toUpperCase()
+            const letter = (contact.lastName || '#')[0].toUpperCase()
             const prev = filtered[index - 1]
-            const showLetter = !prev || prev.lastName[0].toUpperCase() !== letter
+            const showLetter = !prev || (prev.lastName || '#')[0].toUpperCase() !== letter
 
             return (
               <li key={contact.id}>
